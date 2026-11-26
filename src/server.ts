@@ -8,7 +8,7 @@ import indexRouter from "./routes/index.routes.js";
 try {
   process.loadEnvFile()
 } catch(error) {
-  console.warn(".env file not found, using existing environment variables")
+  console.warn(".env file not found, using default environment variables")
 }
 
 // ℹ️ Create an instance of the Express application
@@ -31,7 +31,7 @@ app.use(connectDatabase);
 // ℹ️ Test Route. Can be left and used for waking up the server if idle
 app.get("/", (_req, res) => {
   // ℹ️ Prefixing a parameter with an underscore indicates that it is intentionally unused. This convention helps avoid linting warnings.
-  res.json("All good in here");
+  res.json({message: "Server is running!"});
 });
 
 // 👇 Register the application routes under the /api prefix
